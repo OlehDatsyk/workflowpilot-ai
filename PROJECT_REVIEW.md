@@ -72,18 +72,20 @@ Analytics is the first thing to improve for much larger histories, for example w
 
 Run on 29 December 2026 on Windows 11 with Node.js 24.20.0.
 
-| Check                                 | Result                                                                                      |
-| ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| ESLint, no warnings allowed           | Passed                                                                                      |
-| Prettier                              | Passed                                                                                      |
-| TypeScript                            | Passed                                                                                      |
-| Unit and integration tests            | 95 passed, 0 failed                                                                         |
-| Browser tests on the production build | 6 passed, 0 failed. Includes accessibility rules (WCAG A and AA, light and dark) and phones |
-| Production build                      | Passed                                                                                      |
-| `npm audit`                           | 0 known vulnerabilities                                                                     |
-| `Start App.bat`                       | Fresh installation, start, forced stop and restart checked                                  |
-| Upgrade of an existing database       | Second migration applied to a database with data; the data was kept                         |
-| Container                             | Not run on this computer, because Docker did not start. Checked by the `docker` job in CI   |
+| Check                                 | Result                                                                                                                                             |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESLint, no warnings allowed           | Passed                                                                                                                                             |
+| Prettier                              | Passed                                                                                                                                             |
+| TypeScript                            | Passed                                                                                                                                             |
+| Unit and integration tests            | 95 passed, 0 failed                                                                                                                                |
+| Browser tests on the production build | 6 passed, 0 failed. Includes accessibility rules (WCAG A and AA, light and dark) and phones                                                        |
+| Production build                      | Passed                                                                                                                                             |
+| `npm audit`                           | 0 known vulnerabilities                                                                                                                            |
+| `Start App.bat`                       | Fresh installation, start, forced stop and restart checked                                                                                         |
+| Upgrade of an existing database       | Second migration applied to a database with data; the data was kept                                                                                |
+| Container                             | Image, migrations, web server and worker start and report healthy in the `docker` job on GitHub (Docker did not start on the development computer) |
+| GitHub Actions on Ubuntu              | All four jobs passed: checks, tests, browser tests, container                                                                                      |
+| Render Blueprints                     | Both files are valid against Render's published schema. **Not deployed yet**                                                                       |
 
 The integration tests use a real PostgreSQL and real local HTTP and SMTP servers. AI providers and Resend are
 replaced by stand-ins, so no paid service was called.
