@@ -101,3 +101,27 @@ jobs:
           exit 1
       - if: failure()
         run: docker compose logs
+  demo:
+    name: Demo container is healthy in 512 MB
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f deploy/demo.Dockerfile -t demo .
+      - name: Start with the limits of a free service
+        run: |
+          docker run -d --name demo --memory 512m --memory-swap 512m -p 3000:3000 \
+            -e ENCRYPTION_KEY="$(openssl rand -hex 32)" demo
+          for i in $(seq 1 45); do
+            curl -fsS http://localhost:3000/api/health | grep '"worker":"ok"' && ok=1 && break
+            sleep 2
+          done
+          test "$ok" = 1
+          curl -fsS http://localhost:3000/register | grep -q 'Public demo'
+          curl -fsS -X POST http://localhost:3000/api/auth/register -H 'Origin: http://localhost:3000' \
+            -H 'Content-Type: application/json' \
+            -d '{"name":"CI","email":"ci@example.com","password":"temporary-ci-password"}' -o /dev/null
+          docker stats --no-stream demo
+          test "$(docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}}' demo)" = 'false 0'
+      - if: failure()
+        run: docker logs demo

@@ -9,10 +9,12 @@ export function AuthForm({
   mode,
   next,
   open = true,
+  demo = false,
 }: {
   mode: 'login' | 'register';
   next?: string;
   open?: boolean;
+  demo?: boolean;
 }) {
   const [error, setError] = useState<ApiFailure | null>(null);
   const [message, setMessage] = useState('');
@@ -43,6 +45,13 @@ export function AuthForm({
         <Logo />
       </Link>
       <h1 className="text-2xl">{register ? 'Create your account' : 'Sign in'}</h1>
+      {demo && (
+        <p className="rounded-md border border-warn px-4 py-3">
+          <strong>Public demo.</strong> Accounts and workflows are deleted whenever the demo goes to sleep or
+          restarts. Do not enter real passwords or API keys.
+          {!register && ' If your account is gone, create a new one.'}
+        </p>
+      )}
       {!open ? (
         <p className="text-muted">
           New accounts are turned off on this server. Ask its administrator for access.

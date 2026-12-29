@@ -1,0 +1,16 @@
+# Free public demo on Render: one free service with a temporary database inside it. No other account or
+# password is needed. ALL DATA IS LOST when the service sleeps (after 15 minutes without visitors),
+# restarts or is updated. To keep data for free, use render-free.yaml with a Neon database instead.
+services:
+  - type: web
+    name: workflowpilot-ai
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./deploy/demo.Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: ENCRYPTION_KEY
+        generateValue: true

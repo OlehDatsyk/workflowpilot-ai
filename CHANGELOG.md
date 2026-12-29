@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Free demo setup for Render with a temporary built-in database, and a notice about it on the sign-in pages
+
 ### Changed
 
 - The free Render setup uses a free Neon database instead of Render's, which expires after 30 days

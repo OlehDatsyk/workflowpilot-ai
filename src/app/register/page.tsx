@@ -18,6 +18,7 @@ export default async function Page({
       mode="register"
       next={typeof next === 'string' ? next : undefined}
       open={env().allowRegistration}
+      demo={env().demo}
     />
   );
 }

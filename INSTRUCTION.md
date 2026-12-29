@@ -225,7 +225,14 @@ Every push to `main` that passes the checks is deployed.
 **AI for everybody:** add `ASSISTANT_PROVIDER`, `ASSISTANT_API_KEY` and `ASSISTANT_MODEL` to the group. All
 editors can then use this key, so set a spending limit at the provider.
 
-### Free trial setup
+### Free demo with temporary data
+
+One free service with a small database inside it. It needs no other account and no password. **All accounts and
+workflows are deleted** when the service sleeps (after 15 minutes without visitors), restarts or is updated, so use
+it only to show the app. In Render, choose **New → Blueprint**, select the repository, enter
+`deploy/render-demo.yaml` as the Blueprint path and deploy. The limits of the next section apply as well.
+
+### Free setup that keeps data
 
 Web server and worker share one free Render service, and the database is a free one at [Neon](https://neon.com).
 
