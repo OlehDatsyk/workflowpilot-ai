@@ -9,6 +9,10 @@ workflow from a plain description; nothing it writes is saved until you approve 
 
 ![The workflow editor with a template that filters sample orders](docs/screenshots/editor-template.png)
 
+**Live demo:** [workflowpilot-ai.onrender.com](https://workflowpilot-ai.onrender.com). It runs on a free plan, so the
+first page can take about a minute to open. Accounts and workflows are deleted whenever the demo goes to sleep or
+restarts, so do not enter real passwords or API keys.
+
 ## What it does
 
 |                 |                                                                                                                                         |
@@ -136,11 +140,11 @@ After changing `src/server/db/schema.ts`, run `npm run db:generate` and commit t
 ## Deploy
 
 - **Render:** [`render.yaml`](render.yaml) creates the web server, the worker and PostgreSQL. This uses
-  paid plans. [`deploy/render-free.yaml`](deploy/render-free.yaml) is a free trial setup with a Neon
-  database and clear limits.
+  paid plans. [`deploy/render-free.yaml`](deploy/render-free.yaml) is a free setup with a Neon
+  database, and [`deploy/render-demo.yaml`](deploy/render-demo.yaml) is the public demo with temporary data.
 - **Your own server:** `docker compose up --build -d` behind a reverse proxy with HTTPS.
 
-Steps for both are in [INSTRUCTION.md](INSTRUCTION.md#deploy-to-render). There is no public demo at the moment.
+Steps for both are in [INSTRUCTION.md](INSTRUCTION.md#deploy-to-render).
 
 ## Security
 
