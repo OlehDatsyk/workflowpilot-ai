@@ -1,0 +1,15 @@
+.git
+.github
+.next
+.env
+.env.*
+.claude
+dist
+docs
+node_modules
+playwright-report
+test-results
+tests
+*.log
+*.md
+*.tsbuildinfo

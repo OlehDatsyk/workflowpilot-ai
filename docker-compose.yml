@@ -1,0 +1,60 @@
+# Self-hosting: set ENCRYPTION_KEY and POSTGRES_PASSWORD in .env, then "docker compose up --build".
+x-app: &app
+  build: .
+  image: workflowpilot-ai
+  init: true
+  environment: &env
+    DATABASE_URL: postgres://workflowpilot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (letters and numbers only)}@db:5432/workflowpilot
+    ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+    ENCRYPTION_KEY_PREVIOUS: ${ENCRYPTION_KEY_PREVIOUS:-}
+    APP_URL: ${APP_URL:-http://localhost:3000}
+    TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-0}
+    ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+    ASSISTANT_PROVIDER: ${ASSISTANT_PROVIDER:-}
+    ASSISTANT_API_KEY: ${ASSISTANT_API_KEY:-}
+    ASSISTANT_MODEL: ${ASSISTANT_MODEL:-}
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: workflowpilot
+      POSTGRES_DB: workflowpilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U workflowpilot']
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    command: ['node', 'dist/migrate-cli.js']
+    depends_on:
+      db: { condition: service_healthy }
+  web:
+    <<: *app
+    # Only on this computer. Put a reverse proxy with HTTPS in front to publish it.
+    ports: ['127.0.0.1:${PORT:-3000}:3000']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 15s
+      start_period: 20s
+    restart: unless-stopped
+  worker:
+    <<: *app
+    command: ['node', '--enable-source-maps', 'dist/main.js']
+    stop_grace_period: 30s
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+volumes:
+  db:

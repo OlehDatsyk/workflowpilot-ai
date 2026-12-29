@@ -1,0 +1,39 @@
+# dependencies and build output
+node_modules/
+.next/
+dist/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# local databases, dumps and uploads
+.local/
+pgdata/
+*.dump
+*.sqlite
+*.db
+uploads/
+
+# tests, logs and temporary files
+coverage/
+playwright-report/
+test-results/
+*.log
+*.tmp
+tmp/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/

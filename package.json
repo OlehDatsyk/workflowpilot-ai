@@ -1,0 +1,83 @@
+{
+  "name": "workflowpilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Visual workflow automation with a durable execution engine, secure connectors and an AI assistant.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "app": "tsx scripts/start-local.ts",
+    "dev": "tsx scripts/start-local.ts --dev",
+    "dev:web": "next dev",
+    "dev:worker": "tsx watch src/worker/main.ts",
+    "build": "next build && npm run build:server",
+    "build:server": "esbuild src/worker/main.ts src/server/db/migrate-cli.ts scripts/reset-password.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outdir=dist --entry-names=[name] --sourcemap",
+    "start:web": "next start",
+    "start:worker": "node --enable-source-maps dist/main.js",
+    "start:all": "node scripts/start-all.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node dist/migrate-cli.js",
+    "db:migrate:dev": "tsx src/server/db/migrate-cli.ts",
+    "user:reset-password": "tsx scripts/reset-password.ts",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@xyflow/react": "^13.1.0",
+    "croner": "^11.2.1",
+    "drizzle-orm": "^0.45.4",
+    "ipaddr.js": "^2.5.0",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "undici": "^8.14.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "embedded-postgres": "^18.7.0-beta.19",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "$esbuild"
+    }
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "@embedded-postgres/darwin-arm64": true,
+    "@embedded-postgres/darwin-x64": true,
+    "@embedded-postgres/linux-arm64": true,
+    "@embedded-postgres/linux-x64": true,
+    "@embedded-postgres/windows-x64": true
+  }
+}

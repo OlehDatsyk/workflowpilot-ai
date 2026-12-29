@@ -1,0 +1,52 @@
+# Render Blueprint: web server, background worker and PostgreSQL.
+# These are paid plans. For a free trial setup use deploy/render-free.yaml.
+# Guide: INSTRUCTION.md, section "Deploy to Render".
+databases:
+  - name: workflowpilot-db
+    plan: 0.1c-256mb
+    postgresMajorVersion: '18'
+    databaseName: workflowpilot
+    region: frankfurt
+    ipAllowList: [] # private network only
+
+envVarGroups:
+  - name: workflowpilot-shared
+    envVars:
+      # Generated once by Render. Keep a copy: stored credentials cannot be read without it.
+      - key: ENCRYPTION_KEY
+        generateValue: true
+
+services:
+  - type: web
+    name: workflowpilot-web
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    preDeployCommand: node dist/migrate-cli.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    maxShutdownDelaySeconds: 30
+    # APP_URL is only needed with a custom domain; otherwise RENDER_EXTERNAL_URL is used.
+    envVars:
+      - fromGroup: workflowpilot-shared
+      - key: DATABASE_URL
+        fromDatabase:
+          name: workflowpilot-db
+          property: connectionString
+
+  - type: worker
+    name: workflowpilot-worker
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    # Safe to run from both services: a database lock makes one wait for the other.
+    preDeployCommand: node dist/migrate-cli.js
+    dockerCommand: node --enable-source-maps dist/main.js
+    autoDeployTrigger: checksPass
+    maxShutdownDelaySeconds: 60
+    envVars:
+      - fromGroup: workflowpilot-shared
+      - key: DATABASE_URL
+        fromDatabase:
+          name: workflowpilot-db
+          property: connectionString

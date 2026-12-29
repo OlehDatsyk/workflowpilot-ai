@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#eceff3, #10141c);
+  --surface: light-dark(#ffffff, #171c26);
+  --sunken: light-dark(#f4f6f9, #131822);
+  --ink: light-dark(#18202e, #e8ecf3);
+  --muted: light-dark(#566175, #9ba6b9);
+  --line: light-dark(#d3d9e2, #2b3343);
+  --line-strong: light-dark(#8a95a8, #5d687c);
+  --accent: light-dark(#1f45c4, #8fa9ff);
+  --accent-ink: light-dark(#ffffff, #0e1530);
+  --accent-soft: light-dark(#e6ebfb, #202b4d);
+  /* Bay colours, after the paper strips controllers use: amber in, blue work, violet decisions. */
+  --bay-trigger: light-dark(#f2b632, #d9a02a);
+  --bay-action: light-dark(#7fa6f0, #5b83d6);
+  --bay-logic: light-dark(#bda0ea, #9678cc);
+  --ok: light-dark(#0b6b34, #63cf90);
+  --warn: light-dark(#855000, #efb44f);
+  --bad: light-dark(#b3261e, #ff8f87);
+  --bad-soft: light-dark(#fcebea, #3a1d1e);
+  --warn-soft: light-dark(#fdf3dd, #35290f);
+  --series-ok: light-dark(#2a78d6, #3987e5);
+  --series-warn: light-dark(#eda100, #c98500);
+  --series-bad: #d03b3b;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    font-weight: 650;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  select,
+  summary,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(12 17 28 / 0.55);
+  }
+}
+
+@utility control {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  &::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--bad);
+  }
+  &:disabled {
+    opacity: 0.65;
+  }
+}
+
+@utility panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* A strip: one run, workflow or step per line, with a coloured bay on the left. */
+.strip {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.strip > .bay {
+  background: var(--line-strong);
+}
+.bay[data-bay='trigger'] {
+  background: var(--bay-trigger);
+}
+.bay[data-bay='action'] {
+  background: var(--bay-action);
+}
+.bay[data-bay='logic'] {
+  background: var(--bay-logic);
+}
+.bay[data-bay='ok'] {
+  background: var(--series-ok);
+}
+.bay[data-bay='warn'] {
+  background: var(--series-warn);
+}
+.bay[data-bay='bad'] {
+  background: var(--series-bad);
+}
+
+/* Canvas */
+.react-flow {
+  --xy-background-color: var(--sunken);
+  --xy-edge-stroke: var(--line-strong);
+  --xy-edge-stroke-selected: var(--accent);
+  --xy-edge-stroke-width: 1.75;
+  --xy-connectionline-stroke: var(--accent);
+  --xy-background-pattern-dots-color: var(--line);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--sunken);
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-color-hover: var(--ink);
+  --xy-controls-button-border-color: var(--line);
+  --xy-edge-label-background-color: var(--surface);
+  --xy-edge-label-color: var(--ink);
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__handle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+}
+.react-flow__handle:hover,
+.react-flow__handle.connectingto {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.react-flow__attribution a {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
