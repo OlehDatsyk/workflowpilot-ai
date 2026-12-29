@@ -227,14 +227,22 @@ editors can then use this key, so set a spending limit at the provider.
 
 ### Free trial setup
 
-Follow the same steps, but enter `deploy/render-free.yaml` as the Blueprint path. Web server and worker share one
-free service. This is for trying the app, not for real use:
+Web server and worker share one free Render service, and the database is a free one at [Neon](https://neon.com).
+
+1. Create a Neon project in the region **AWS Europe (Frankfurt)**.
+2. Choose **Connect**, turn **Connection pooling** off and copy the connection string. The host name must not contain
+   `-pooler`, because migrations need a direct connection. The string contains the password, so keep it private.
+3. In Render, choose **New → Blueprint**, select the repository and enter `deploy/render-free.yaml` as the Blueprint path.
+4. Paste the connection string as `DATABASE_URL` and deploy.
+5. Check `/api/health` as described above, and store a copy of `ENCRYPTION_KEY` from the **Environment** page of the service.
+
+This is for trying the app, not for real use:
 
 - The service sleeps after 15 minutes without visitors. Schedules do not run while it sleeps.
 - SMTP is blocked. Use Resend for email.
-- The database expires after 30 days.
-
-The encryption key is then under **Environment** of the service.
+- All free web services in a Render workspace share 750 hours per month. When they are used up, Render suspends
+  these services until the next month.
+- Neon's free plan limits storage and computing time. See [neon.com/pricing](https://neon.com/pricing).
 
 ## Operate it
 

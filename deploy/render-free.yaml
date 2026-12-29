@@ -1,14 +1,8 @@
 # Free trial setup on Render: web server and worker share one free service.
 # Limits: the service sleeps after 15 minutes without visitors, so schedules do NOT run while it
-# sleeps; SMTP ports are blocked (use Resend); the free database expires after 30 days.
-databases:
-  - name: workflowpilot-free-db
-    plan: free
-    postgresMajorVersion: '18'
-    databaseName: workflowpilot
-    region: frankfurt
-    ipAllowList: []
-
+# sleeps; SMTP ports are blocked (use Resend).
+# The database is not on Render. Create a free one at https://neon.com and enter its DIRECT connection
+# string (connection pooling off) when Render asks for DATABASE_URL. Migrations need a direct connection.
 services:
   - type: web
     name: workflowpilot-free
@@ -25,7 +19,7 @@ services:
         value: '5'
       - key: WORKER_CONCURRENCY
         value: '2'
+      - key: DATABASE_SSL
+        value: 'true'
       - key: DATABASE_URL
-        fromDatabase:
-          name: workflowpilot-free-db
-          property: connectionString
+        sync: false # Render asks for the value; never write it here

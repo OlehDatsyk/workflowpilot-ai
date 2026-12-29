@@ -136,7 +136,8 @@ After changing `src/server/db/schema.ts`, run `npm run db:generate` and commit t
 ## Deploy
 
 - **Render:** [`render.yaml`](render.yaml) creates the web server, the worker and PostgreSQL. This uses
-  paid plans. [`deploy/render-free.yaml`](deploy/render-free.yaml) is a free trial setup with clear limits.
+  paid plans. [`deploy/render-free.yaml`](deploy/render-free.yaml) is a free trial setup with a Neon
+  database and clear limits.
 - **Your own server:** `docker compose up --build -d` behind a reverse proxy with HTTPS.
 
 Steps for both are in [INSTRUCTION.md](INSTRUCTION.md#deploy-to-render). There is no public demo at the moment.
